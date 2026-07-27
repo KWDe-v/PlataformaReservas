@@ -73,7 +73,17 @@ Com o servidor no ar, a documentação interativa fica em:
 - OpenAPI JSON: `http://localhost:8000/openapi.json`
 - Health check: `GET /health` · Versão: `GET /version`
 
-Consulte [`docs/api.md`](docs/api.md) para o contrato completo.
+Endpoints de domínio (todos com contratos Pydantic e tratamento de erros):
+
+- `POST /auth/register`, `POST /auth/token`, `GET /auth/me` — autenticação JWT.
+- `/resources` — CRUD de recursos, regras de disponibilidade e
+  `GET /resources/{id}/availability` (slots livres).
+- `/reservations` — criação com **anti-overbooking (409)**, confirmação,
+  cancelamento com política de janela mínima e marcação de no-show.
+- `POST /webhooks` — registro de URLs para eventos de reserva.
+
+A escrita exige `Authorization: Bearer <token>`. Consulte
+[`docs/api.md`](docs/api.md) para o contrato completo.
 
         ## Testes & Qualidade
 

@@ -3,9 +3,9 @@ import pytest
 pytest.importorskip("fastapi")
 pytest.importorskip("httpx")
 
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
-from booking.main import app  # noqa: E402
+from booking.main import app
 
 
 def test_health() -> None:

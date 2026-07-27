@@ -2,7 +2,7 @@ import pytest
 
 pytest.importorskip("celery")
 
-from booking.worker import celery_app  # noqa: E402
+from booking.worker import celery_app
 
 
 def test_celery_configured() -> None:
